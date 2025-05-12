@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { 
@@ -282,6 +281,11 @@ const DestinationDetail = () => {
     });
   };
 
+  // New handler for viewing detailed safety analysis
+  const handleViewSafetyAnalysis = () => {
+    navigate('/safety-analysis');
+  };
+
   // New handler for downloading offline data
   const handleDownloadOfflineData = () => {
     setDownloadingOfflineData(true);
@@ -486,8 +490,8 @@ const DestinationDetail = () => {
         </div>
       )}
       
-      {/* Emergency Action Buttons - NEW */}
-      <div className="mx-4 mt-4 grid grid-cols-3 gap-2">
+      {/* Emergency Action Buttons - Updated */}
+      <div className="mx-4 mt-4 grid grid-cols-4 gap-2">
         <Button 
           variant="outline" 
           className="flex flex-col items-center p-3 h-auto"
@@ -509,6 +513,15 @@ const DestinationDetail = () => {
         >
           <Volume2 className="h-5 w-5 mb-1" />
           <span className="text-xs">Voice Guide</span>
+        </Button>
+        
+        <Button 
+          variant="outline" 
+          className="flex flex-col items-center p-3 h-auto"
+          onClick={handleViewSafetyAnalysis}
+        >
+          <Shield className="h-5 w-5 mb-1" />
+          <span className="text-xs">Safety Analysis</span>
         </Button>
         
         <Button 

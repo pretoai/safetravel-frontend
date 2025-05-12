@@ -11,6 +11,7 @@ import ProfileSetup from "./pages/ProfileSetup";
 import Dashboard from "./pages/Dashboard";
 import Search from "./pages/Search";
 import DestinationDetail from "./pages/DestinationDetail";
+import SafetyAnalysis from "./pages/SafetyAnalysis";
 
 const queryClient = new QueryClient();
 
@@ -27,11 +28,11 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/saved" element={<Dashboard />} />
           <Route path="/settings" element={<Dashboard />} />
-          <Route path="/help" element={<Dashboard />} />
           
           {/* New Routes for Search Workflow */}
           <Route path="/search" element={<Search />} />
           <Route path="/destination/:id" element={<DestinationDetail />} />
+          <Route path="/safety-analysis" element={<SafetyAnalysis />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

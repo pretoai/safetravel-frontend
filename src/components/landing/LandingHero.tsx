@@ -1,5 +1,6 @@
 
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 export function LandingHero() {
   return (
@@ -14,12 +15,16 @@ export function LandingHero() {
               Discover destinations with detailed safety insights designed specifically for solo female travelers.
             </p>
             <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 h-auto text-lg">
-                Explore Safely
-              </Button>
-              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10 px-8 py-6 h-auto text-lg">
-                Learn More
-              </Button>
+              <Link to="/auth?tab=signup">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 h-auto text-lg">
+                  Explore Safely
+                </Button>
+              </Link>
+              <Link to="/features">
+                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10 px-8 py-6 h-auto text-lg">
+                  Learn More
+                </Button>
+              </Link>
             </div>
           </div>
           

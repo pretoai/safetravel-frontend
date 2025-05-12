@@ -1,5 +1,6 @@
 
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { FeaturedDestinations } from "@/components/landing/FeaturedDestinations";
@@ -23,9 +24,11 @@ const Index = () => {
           <p className="max-w-2xl mx-auto text-lg text-gray-700 mb-8">
             Join thousands of women exploring the world safely with personalized insights and recommendations.
           </p>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 h-auto text-lg">
-            Get Started Today
-          </Button>
+          <Link to="/auth?tab=signup">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 h-auto text-lg">
+              Get Started Today
+            </Button>
+          </Link>
         </section>
       </main>
       

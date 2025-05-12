@@ -43,12 +43,16 @@ export function LandingNavbar() {
         </nav>
         
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" className="hidden sm:flex">
-            Log in
-          </Button>
-          <Button variant="default" size="sm" className="bg-primary hover:bg-primary/90">
-            Sign up
-          </Button>
+          <Link to="/auth?tab=login">
+            <Button variant="ghost" size="sm" className="hidden sm:flex">
+              Log in
+            </Button>
+          </Link>
+          <Link to="/auth?tab=signup">
+            <Button variant="default" size="sm" className="bg-primary hover:bg-primary/90">
+              Sign up
+            </Button>
+          </Link>
         </div>
       </div>
     </header>

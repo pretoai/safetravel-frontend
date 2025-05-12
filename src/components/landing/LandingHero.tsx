@@ -20,9 +20,9 @@ export function LandingHero() {
                   Explore Safely
                 </Button>
               </Link>
-              <Link to="/features">
+              <Link to="/profile-setup">
                 <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/10 px-8 py-6 h-auto text-lg">
-                  Learn More
+                  Set Up Profile
                 </Button>
               </Link>
             </div>

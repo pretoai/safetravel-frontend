@@ -1,0 +1,73 @@
+
+import React, { useState } from "react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
+import AccountSettings from "@/components/settings/AccountSettings";
+import PrivacySettings from "@/components/settings/PrivacySettings";
+import NotificationSettings from "@/components/settings/NotificationSettings";
+import AppPreferenceSettings from "@/components/settings/AppPreferenceSettings";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
+
+const Settings = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState("account");
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-teal-50 pb-16">
+      {/* Header */}
+      <div className="bg-white py-4 px-5 flex justify-between items-center shadow-sm sticky top-0 z-10">
+        <Button 
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate(-1)}
+          className="mr-2"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </Button>
+        <h1 className="text-xl font-semibold">Settings</h1>
+        <div className="w-10"></div> {/* Spacer for alignment */}
+      </div>
+
+      {/* Settings Content */}
+      <div className="container max-w-3xl mx-auto px-4 py-6">
+        <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
+          <TabsList className="grid grid-cols-4 mb-6">
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="privacy">Privacy</TabsTrigger>
+            <TabsTrigger value="notifications">Notifications</TabsTrigger>
+            <TabsTrigger value="app">App Preferences</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="account">
+            <AccountSettings />
+          </TabsContent>
+          
+          <TabsContent value="privacy">
+            <PrivacySettings />
+          </TabsContent>
+          
+          <TabsContent value="notifications">
+            <NotificationSettings />
+          </TabsContent>
+          
+          <TabsContent value="app">
+            <AppPreferenceSettings />
+          </TabsContent>
+        </Tabs>
+      </div>
+
+      {/* Bottom Navigation */}
+      <DashboardNavigation />
+    </div>
+  );
+};
+
+export default Settings;

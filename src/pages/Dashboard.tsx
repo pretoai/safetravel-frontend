@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
@@ -16,7 +15,7 @@ import {
 } from "@/components/ui/tooltip";
 import { toast } from "@/hooks/use-toast";
 import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
-import { SafetyCheckInWidget } from "@/components/dashboard/SafetyCheckInWidget";
+import SafetyCheckInWidget from "@/components/dashboard/SafetyCheckInWidget";
 
 // Mock data for the dashboard
 const recentDestinations = [

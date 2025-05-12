@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   Search, Bell, User, Shield, MapPin, Clock, Heart, 
   Compass, Info, Star, TrendingUp, Settings, AlertCircle 
@@ -13,10 +13,17 @@ import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
 import SafetyCheckInWidget from "@/components/dashboard/SafetyCheckInWidget";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useNavigate } from "react-router-dom";
+import { 
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const [isEmergencyVisible, setIsEmergencyVisible] = useState(false);
+  const [showTooltips, setShowTooltips] = useState(false);
   
   // Mock data - in a real app this would come from an API or state management
   const userData = {
@@ -53,13 +60,29 @@ const Dashboard = () => {
     "Keep digital copies of your important documents in a secure cloud storage."
   ];
 
+  useEffect(() => {
+    // Check if this is the user's first visit to the dashboard
+    const isFirstVisit = !localStorage.getItem('dashboardVisited');
+    
+    if (isFirstVisit) {
+      // Show tooltips after a short delay
+      const timer = setTimeout(() => {
+        setShowTooltips(true);
+        localStorage.setItem('dashboardVisited', 'true');
+        
+        toast({
+          title: "Welcome to your dashboard!",
+          description: "Explore the features to help you travel safely.",
+        });
+      }, 1000);
+      
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would trigger a search
-    toast({
-      title: "Search initiated",
-      description: "This would search for destinations in a real app.",
-    });
+    navigate('/search');
   };
 
   const toggleEmergencyOptions = () => {
@@ -76,6 +99,10 @@ const Dashboard = () => {
     setIsEmergencyVisible(false);
   };
 
+  const viewDestination = (id: string) => {
+    navigate(`/destination/${id}`);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 to-teal-50">
       {/* Header */}
@@ -86,22 +113,40 @@ const Dashboard = () => {
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="relative">
-              <Bell className="h-5 w-5 text-gray-600 cursor-pointer hover:text-primary transition-colors" />
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">2</span>
-            </div>
+            <TooltipProvider open={showTooltips}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="relative">
+                    <Bell className="h-5 w-5 text-gray-600 cursor-pointer hover:text-primary transition-colors" />
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">2</span>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>View your notifications and alerts</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
             
-            <div className="relative">
-              <Avatar className="h-8 w-8 cursor-pointer">
-                {userData.avatarUrl ? (
-                  <AvatarImage src={userData.avatarUrl} alt={userData.firstName} />
-                ) : (
-                  <AvatarFallback className="bg-primary/20 text-primary">
-                    {userData.firstName?.charAt(0) || "U"}
-                  </AvatarFallback>
-                )}
-              </Avatar>
-            </div>
+            <TooltipProvider open={showTooltips}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="relative">
+                    <Avatar className="h-8 w-8 cursor-pointer">
+                      {userData.avatarUrl ? (
+                        <AvatarImage src={userData.avatarUrl} alt={userData.firstName} />
+                      ) : (
+                        <AvatarFallback className="bg-primary/20 text-primary">
+                          {userData.firstName?.charAt(0) || "U"}
+                        </AvatarFallback>
+                      )}
+                    </Avatar>
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Manage your profile and settings</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
         </div>
       </header>
@@ -116,64 +161,93 @@ const Dashboard = () => {
           </div>
           
           {/* Emergency Button (Discreet but accessible) */}
-          <div className="relative">
-            <Button 
-              variant="outline" 
-              className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-              onClick={toggleEmergencyOptions}
-            >
-              <AlertCircle className="mr-2 h-4 w-4" /> Assistance
-            </Button>
-            
-            {isEmergencyVisible && (
-              <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 p-3 z-50 animate-fade-in">
-                <h3 className="text-sm font-medium mb-2">Need assistance?</h3>
-                <div className="space-y-2">
+          <TooltipProvider open={showTooltips}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div className="relative">
                   <Button 
                     variant="outline" 
-                    size="sm"
-                    className="w-full justify-start" 
-                    onClick={() => handleEmergencyAction("Local emergency services")}
+                    className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+                    onClick={toggleEmergencyOptions}
                   >
-                    <AlertCircle className="mr-2 h-3 w-3" /> Local emergency services
+                    <AlertCircle className="mr-2 h-4 w-4" /> Assistance
                   </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="w-full justify-start"
-                    onClick={() => handleEmergencyAction("Contact safety network")}
-                  >
-                    <User className="mr-2 h-3 w-3" /> Contact safety network
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="w-full justify-start"
-                    onClick={() => handleEmergencyAction("Share location with contacts")}
-                  >
-                    <MapPin className="mr-2 h-3 w-3" /> Share location with contacts
-                  </Button>
+                  
+                  {isEmergencyVisible && (
+                    <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 p-3 z-50 animate-fade-in">
+                      <h3 className="text-sm font-medium mb-2">Need assistance?</h3>
+                      <div className="space-y-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="w-full justify-start" 
+                          onClick={() => handleEmergencyAction("Local emergency services")}
+                        >
+                          <AlertCircle className="mr-2 h-3 w-3" /> Local emergency services
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="w-full justify-start"
+                          onClick={() => handleEmergencyAction("Contact safety network")}
+                        >
+                          <User className="mr-2 h-3 w-3" /> Contact safety network
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="w-full justify-start"
+                          onClick={() => handleEmergencyAction("Share location with contacts")}
+                        >
+                          <MapPin className="mr-2 h-3 w-3" /> Share location with contacts
+                        </Button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            )}
-          </div>
+              </TooltipTrigger>
+              <TooltipContent side="left">
+                <p>Access emergency assistance options</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </section>
         
         {/* Quick Search & Safety Check-In */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Quick Search */}
-          <form onSubmit={handleSearch} className="md:col-span-2">
-            <div className="relative">
-              <Input 
-                placeholder="Search for destinations, accommodations, or activities..." 
-                className="pl-10 py-6 rounded-xl" 
-              />
-              <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
-            </div>
-          </form>
+          <TooltipProvider open={showTooltips}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <form onSubmit={handleSearch} className="md:col-span-2">
+                  <div className="relative">
+                    <Input 
+                      placeholder="Search for destinations, accommodations, or activities..." 
+                      className="pl-10 py-6 rounded-xl" 
+                    />
+                    <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+                  </div>
+                </form>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Search for safe destinations and accommodations</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
           
           {/* Safety Check-In Widget */}
-          <SafetyCheckInWidget />
+          <TooltipProvider open={showTooltips}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <SafetyCheckInWidget />
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Check in regularly to let your contacts know you're safe</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </div>
         
         {/* Recently Viewed Section */}
@@ -185,7 +259,11 @@ const Dashboard = () => {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {recentDestinations.map(destination => (
-              <Card key={destination.id} className="overflow-hidden hover:shadow-md transition-shadow">
+              <Card 
+                key={destination.id} 
+                className="overflow-hidden hover:shadow-md transition-shadow cursor-pointer"
+                onClick={() => viewDestination(destination.id)}
+              >
                 <div className="relative h-40">
                   <img 
                     src={destination.image} 

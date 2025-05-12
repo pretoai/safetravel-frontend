@@ -9,6 +9,8 @@ import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import ProfileSetup from "./pages/ProfileSetup";
 import Dashboard from "./pages/Dashboard";
+import Search from "./pages/Search";
+import DestinationDetail from "./pages/DestinationDetail";
 
 const queryClient = new QueryClient();
 
@@ -23,9 +25,14 @@ const App = () => (
           <Route path="/auth" element={<Auth />} />
           <Route path="/profile-setup" element={<ProfileSetup />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/saved" element={<Dashboard />} /> {/* These would be separate pages in a real app */}
+          <Route path="/saved" element={<Dashboard />} />
           <Route path="/settings" element={<Dashboard />} />
           <Route path="/help" element={<Dashboard />} />
+          
+          {/* New Routes for Search Workflow */}
+          <Route path="/search" element={<Search />} />
+          <Route path="/destination/:id" element={<DestinationDetail />} />
+          
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

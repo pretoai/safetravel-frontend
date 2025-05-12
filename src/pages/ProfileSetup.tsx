@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Progress } from "@/components/ui/progress";
@@ -107,7 +106,7 @@ const ProfileSetup = () => {
       title: "Profile setup complete!",
       description: "Your profile has been successfully set up.",
     });
-    navigate("/dashboard"); // Redirect to dashboard or homepage
+    navigate("/dashboard"); // Redirect to dashboard
   };
 
   // Render current step

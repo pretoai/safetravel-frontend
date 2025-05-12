@@ -25,6 +25,11 @@ export function LandingHero() {
                   Set Up Profile
                 </Button>
               </Link>
+              <Link to="/dashboard">
+                <Button size="lg" variant="ghost" className="text-primary hover:bg-primary/10 px-8 py-6 h-auto text-lg">
+                  View Dashboard
+                </Button>
+              </Link>
             </div>
           </div>
           

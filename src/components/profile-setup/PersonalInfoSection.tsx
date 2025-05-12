@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -16,7 +15,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { HelpCircle, Upload } from "lucide-react";
+import { HelpCircle, Upload, Shield } from "lucide-react";
 
 interface PersonalInfoSectionProps {
   formData: any;

@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import { 
   Shield, MapPin, AlertTriangle, CheckCircle, Clock3, 
-  CircleAlert, CircleCheck, Info, BarChart, PieChart,
-  MapIcon, User, Star, ChevronRight, ChevronDown
+  CircleAlert, CircleCheck, Info, PieChart,
+  MapIcon, User, Star, ChevronRight, ChevronDown, Phone
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,11 +23,11 @@ import { toast } from "@/hooks/use-toast";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import {
   ResponsiveContainer,
-  BarChart,
+  BarChart as RechartsBarChart,
   Bar,
   XAxis,
   YAxis,
-  RadarChart,
+  RadarChart as RechartsRadarChart,
   PolarGrid,
   PolarAngleAxis,
   PolarRadiusAxis,
@@ -316,7 +316,7 @@ const TimeBasedSafety: React.FC = () => {
       
       <div className="h-[120px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={timeBasedData}>
+          <RechartsBarChart data={timeBasedData}>
             <XAxis 
               dataKey="name" 
               tick={{ fontSize: 10 }} 
@@ -336,7 +336,7 @@ const TimeBasedSafety: React.FC = () => {
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
             />
-          </BarChart>
+          </RechartsBarChart>
         </ResponsiveContainer>
       </div>
       
@@ -421,7 +421,7 @@ const SafetyRadarChart: React.FC = () => {
               className="h-8 text-xs"
               onClick={() => setChartType('radar')}
             >
-              <RadarChart className="h-3 w-3 mr-1" />
+              <PieChart className="h-3 w-3 mr-1" />
               Radar
             </Button>
             <Button 
@@ -430,7 +430,7 @@ const SafetyRadarChart: React.FC = () => {
               className="h-8 text-xs"
               onClick={() => setChartType('bar')}
             >
-              <BarChart className="h-3 w-3 mr-1" />
+              <PieChart className="h-3 w-3 mr-1" />
               Bar
             </Button>
           </div>
@@ -439,7 +439,7 @@ const SafetyRadarChart: React.FC = () => {
         <div className="h-[300px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             {chartType === 'radar' ? (
-              <RadarChart data={safetyRadarData}>
+              <RechartsRadarChart data={safetyRadarData}>
                 <PolarGrid />
                 <PolarAngleAxis dataKey="metric" tick={{ fontSize: 12 }} />
                 <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 10 }} />
@@ -452,14 +452,14 @@ const SafetyRadarChart: React.FC = () => {
                 />
                 <Legend />
                 <ChartTooltip content={<ChartTooltipContent />} />
-              </RadarChart>
+              </RechartsRadarChart>
             ) : (
-              <BarChart data={safetyRadarData} layout="vertical">
+              <RechartsBarChart data={safetyRadarData} layout="vertical">
                 <XAxis type="number" domain={[0, 100]} />
                 <YAxis type="category" dataKey="metric" width={100} />
                 <Bar dataKey="score" fill="#9b87f5" radius={[0, 4, 4, 0]} />
                 <ChartTooltip content={<ChartTooltipContent />} />
-              </BarChart>
+              </RechartsBarChart>
             )}
           </ResponsiveContainer>
         </div>

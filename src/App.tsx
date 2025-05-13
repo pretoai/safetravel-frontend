@@ -14,6 +14,7 @@ import DestinationDetail from "./pages/DestinationDetail";
 import SafetyAnalysis from "./pages/SafetyAnalysis";
 import Settings from "./pages/Settings";
 import HelpFAQ from "./pages/HelpFAQ";
+import Community from "./pages/Community";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,9 @@ const App = () => (
           
           {/* Help & FAQ Page */}
           <Route path="/help" element={<HelpFAQ />} />
+          
+          {/* Community Forum Page */}
+          <Route path="/community" element={<Community />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

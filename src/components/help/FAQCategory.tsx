@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { Shield, User, Settings, HelpCircle, Lock, AlertTriangle } from "lucide-react";
 
 interface Question {
   question: string;
@@ -49,31 +50,31 @@ const FAQCategory: React.FC<CategoryProps> = ({ category }) => {
     }
   };
   
-  // Dynamically import the correct icon component
-  const IconComponent = (() => {
+  // Get the correct icon component
+  const getIconComponent = () => {
     switch (category.icon) {
       case 'Shield':
-        return require('lucide-react').Shield;
+        return <Shield className={`h-5 w-5 ${getIconColor()}`} />;
       case 'User':
-        return require('lucide-react').User;
+        return <User className={`h-5 w-5 ${getIconColor()}`} />;
       case 'Settings':
-        return require('lucide-react').Settings;
+        return <Settings className={`h-5 w-5 ${getIconColor()}`} />;
       case 'HelpCircle':
-        return require('lucide-react').HelpCircle;
+        return <HelpCircle className={`h-5 w-5 ${getIconColor()}`} />;
       case 'Lock':
-        return require('lucide-react').Lock;
+        return <Lock className={`h-5 w-5 ${getIconColor()}`} />;
       case 'AlertTriangle':
-        return require('lucide-react').AlertTriangle;
+        return <AlertTriangle className={`h-5 w-5 ${getIconColor()}`} />;
       default:
-        return require('lucide-react').HelpCircle;
+        return <HelpCircle className={`h-5 w-5 ${getIconColor()}`} />;
     }
-  })();
+  };
 
   return (
     <div className={`bg-white rounded-lg shadow-sm overflow-hidden border-l-4 ${getBorderColor()}`}>
       <div className="p-4">
         <div className="flex items-center gap-2 mb-2">
-          <IconComponent className={`h-5 w-5 ${getIconColor()}`} />
+          {getIconComponent()}
           <h2 className="text-lg font-semibold">{category.name}</h2>
         </div>
         

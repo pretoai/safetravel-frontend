@@ -45,6 +45,26 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { ChartContainer } from "@/components/ui/chart";
 
+// Define chart configuration
+const chartConfig = {
+  accommodation: {
+    color: "#3b82f6", // blue
+    label: "Accommodation"
+  },
+  activity: {
+    color: "#22c55e", // green
+    label: "Activity"
+  },
+  transportation: {
+    color: "#f59e0b", // amber
+    label: "Transportation"
+  },
+  safety: {
+    color: "#9b87f5", // purple
+    label: "Safety Score"
+  }
+};
+
 const TripPlanning = () => {
   const navigate = useNavigate();
   const [tripName, setTripName] = useState("");
@@ -173,7 +193,7 @@ const TripPlanning = () => {
   };
 
   return (
-    <ChartContainer>
+    <ChartContainer config={chartConfig}>
       <div className="min-h-screen bg-gradient-to-br from-purple-50 to-teal-50 pb-16">
         {/* Header */}
         <div className="bg-white py-4 px-5 flex justify-between items-center shadow-sm sticky top-0 z-10">

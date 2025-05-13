@@ -42,7 +42,7 @@ const HelpFAQ = () => {
       if (matchingQuestions.length > 0) {
         filteredResults.push({
           category: category.name,
-          categoryType: category.type as "general" | "preventative" | "critical" | "emergency",
+          categoryType: category.type,
           questions: matchingQuestions
         });
       }
@@ -237,7 +237,12 @@ const HelpFAQ = () => {
             {faqs.map((category, i) => (
               <FAQCategory 
                 key={i} 
-                category={category} 
+                category={{
+                  name: category.name,
+                  icon: category.icon,
+                  type: category.type as 'general' | 'preventative' | 'critical' | 'emergency',
+                  questions: category.questions
+                }} 
               />
             ))}
           </TabsContent>

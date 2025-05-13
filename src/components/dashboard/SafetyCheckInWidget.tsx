@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Shield, CheckCircle } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { Link } from 'react-router-dom';
 
 const SafetyCheckInWidget = () => {
   const [checkInStatus, setCheckInStatus] = useState('pending'); // 'pending', 'checked-in', 'overdue'
@@ -37,6 +38,11 @@ const SafetyCheckInWidget = () => {
           </div>
           <p className="text-sm text-gray-700 text-center">You're checked in and safe!</p>
           <p className="text-xs text-gray-500">Next check-in scheduled in 60 minutes</p>
+          <Link to="/trip-planning">
+            <Button variant="outline" size="sm" className="w-full mt-2">
+              Plan Your Next Trip
+            </Button>
+          </Link>
         </>
       ) : checkInStatus === 'overdue' ? (
         <>
@@ -57,6 +63,11 @@ const SafetyCheckInWidget = () => {
           <Button onClick={handleCheckIn} className="w-full">
             Check In Now
           </Button>
+          <Link to="/trip-planning" className="w-full">
+            <Button variant="outline" size="sm" className="w-full">
+              Plan Your Next Trip
+            </Button>
+          </Link>
         </>
       )}
     </Card>

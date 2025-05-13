@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { ArrowLeft, Search, Shield, User, Settings, HelpCircle, Lock, AlertTriangle, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -43,7 +42,7 @@ const HelpFAQ = () => {
       if (matchingQuestions.length > 0) {
         filteredResults.push({
           category: category.name,
-          categoryType: category.type,
+          categoryType: category.type as "general" | "preventative" | "critical" | "emergency",
           questions: matchingQuestions
         });
       }

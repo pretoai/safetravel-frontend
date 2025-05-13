@@ -15,6 +15,7 @@ import SafetyAnalysis from "./pages/SafetyAnalysis";
 import Settings from "./pages/Settings";
 import HelpFAQ from "./pages/HelpFAQ";
 import Community from "./pages/Community";
+import TripPlanning from "./pages/TripPlanning";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,9 @@ const App = () => (
           <Route path="/search" element={<Search />} />
           <Route path="/destination/:id" element={<DestinationDetail />} />
           <Route path="/safety-analysis" element={<SafetyAnalysis />} />
+          
+          {/* Trip Planning Route */}
+          <Route path="/trip-planning" element={<TripPlanning />} />
           
           {/* Help & FAQ Page */}
           <Route path="/help" element={<HelpFAQ />} />

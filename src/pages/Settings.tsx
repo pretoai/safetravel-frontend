@@ -6,7 +6,8 @@ import AccountSettings from "@/components/settings/AccountSettings";
 import PrivacySettings from "@/components/settings/PrivacySettings";
 import NotificationSettings from "@/components/settings/NotificationSettings";
 import AppPreferenceSettings from "@/components/settings/AppPreferenceSettings";
-import { ArrowLeft } from "lucide-react";
+import SafetyNetworkSettings from "@/components/settings/SafetyNetworkSettings";
+import { ArrowLeft, Shield, User, Bell, Settings as SettingsIcon, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -39,11 +40,27 @@ const Settings = () => {
       {/* Settings Content */}
       <div className="container max-w-3xl mx-auto px-4 py-6">
         <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-          <TabsList className="grid grid-cols-4 mb-6">
-            <TabsTrigger value="account">Account</TabsTrigger>
-            <TabsTrigger value="privacy">Privacy</TabsTrigger>
-            <TabsTrigger value="notifications">Notifications</TabsTrigger>
-            <TabsTrigger value="app">App Preferences</TabsTrigger>
+          <TabsList className="grid grid-cols-5 mb-6">
+            <TabsTrigger value="account" className="flex items-center gap-2">
+              <User className="h-4 w-4" />
+              <span className="hidden sm:inline">Account</span>
+            </TabsTrigger>
+            <TabsTrigger value="privacy" className="flex items-center gap-2">
+              <Shield className="h-4 w-4" />
+              <span className="hidden sm:inline">Privacy</span>
+            </TabsTrigger>
+            <TabsTrigger value="safety-network" className="flex items-center gap-2">
+              <Users className="h-4 w-4" />
+              <span className="hidden sm:inline">Safety Network</span>
+            </TabsTrigger>
+            <TabsTrigger value="notifications" className="flex items-center gap-2">
+              <Bell className="h-4 w-4" />
+              <span className="hidden sm:inline">Notifications</span>
+            </TabsTrigger>
+            <TabsTrigger value="app" className="flex items-center gap-2">
+              <SettingsIcon className="h-4 w-4" />
+              <span className="hidden sm:inline">App</span>
+            </TabsTrigger>
           </TabsList>
           
           <TabsContent value="account">
@@ -52,6 +69,10 @@ const Settings = () => {
           
           <TabsContent value="privacy">
             <PrivacySettings />
+          </TabsContent>
+          
+          <TabsContent value="safety-network">
+            <SafetyNetworkSettings />
           </TabsContent>
           
           <TabsContent value="notifications">

@@ -1,74 +1,49 @@
 
 import React from 'react';
-import { Search, Heart, Settings, HelpCircle } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { NavLink, useLocation } from 'react-router-dom';
+import { Home, Search, User, BookMarked, HelpCircle } from 'lucide-react';
 
 const DashboardNavigation = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   
+  // Navigation items with their paths and icons
   const navItems = [
-    { 
-      name: 'Explore', 
-      icon: Search, 
-      path: '/dashboard',
-      tooltip: 'Search for safe destinations and accommodations' 
-    },
-    { 
-      name: 'Saved', 
-      icon: Heart, 
-      path: '/saved',
-      tooltip: 'View your saved places and favorites'
-    },
-    { 
-      name: 'Settings', 
-      icon: Settings, 
-      path: '/settings',
-      tooltip: 'Manage your account and preferences'
-    },
-    { 
-      name: 'Help', 
-      icon: HelpCircle, 
-      path: '/help',
-      tooltip: 'Get assistance and safety tips' 
-    },
+    { path: '/dashboard', label: 'Home', icon: Home },
+    { path: '/search', label: 'Explore', icon: Search },
+    { path: '/saved', label: 'Saved', icon: BookMarked },
+    { path: '/settings', label: 'Settings', icon: User },
+    { path: '/help', label: 'Help', icon: HelpCircle }
   ];
   
-  const handleNavigation = (path: string) => {
-    navigate(path);
+  // Check if the current path matches the nav item path
+  const isActive = (path: string) => {
+    return location.pathname === path;
   };
   
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-md px-6 py-2 z-40">
-      <div className="flex items-center justify-between">
-        {navItems.map((item) => (
-          <TooltipProvider key={item.name}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  className={`flex flex-col items-center py-1 px-4 ${
-                    location.pathname === item.path 
-                      ? 'text-primary' 
-                      : 'text-gray-500 hover:text-primary'
-                  } transition-colors`}
-                  onClick={() => handleNavigation(item.path)}
-                >
-                  <item.icon className="h-5 w-5 mb-1" />
-                  <span className="text-xs">{item.name}</span>
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{item.tooltip}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        ))}
+    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-2 px-4 z-50">
+      <div className="container mx-auto">
+        <div className="flex justify-around items-center">
+          {navItems.map((item, index) => {
+            const active = isActive(item.path);
+            const IconComponent = item.icon;
+            
+            return (
+              <NavLink 
+                to={item.path} 
+                key={index}
+                className="flex flex-col items-center justify-center"
+              >
+                <div className={`p-2 rounded-full ${active ? 'bg-primary text-white' : 'text-gray-500'}`}>
+                  <IconComponent size={18} />
+                </div>
+                <span className={`text-xs mt-1 ${active ? 'text-primary font-medium' : 'text-gray-500'}`}>
+                  {item.label}
+                </span>
+              </NavLink>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

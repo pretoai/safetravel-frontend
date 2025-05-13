@@ -13,6 +13,7 @@ import Search from "./pages/Search";
 import DestinationDetail from "./pages/DestinationDetail";
 import SafetyAnalysis from "./pages/SafetyAnalysis";
 import Settings from "./pages/Settings";
+import HelpFAQ from "./pages/HelpFAQ";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,9 @@ const App = () => (
           <Route path="/search" element={<Search />} />
           <Route path="/destination/:id" element={<DestinationDetail />} />
           <Route path="/safety-analysis" element={<SafetyAnalysis />} />
+          
+          {/* Help & FAQ Page */}
+          <Route path="/help" element={<HelpFAQ />} />
           
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

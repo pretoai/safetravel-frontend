@@ -7,7 +7,7 @@ import PrivacySettings from "@/components/settings/PrivacySettings";
 import NotificationSettings from "@/components/settings/NotificationSettings";
 import AppPreferenceSettings from "@/components/settings/AppPreferenceSettings";
 import SafetyNetworkSettings from "@/components/settings/SafetyNetworkSettings";
-import { ArrowLeft, Shield, User, Bell, Settings as SettingsIcon, Users } from "lucide-react";
+import { ArrowLeft, Shield, User, Bell, Settings as SettingsIcon, Users, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -34,7 +34,13 @@ const Settings = () => {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-xl font-semibold">Settings</h1>
-        <div className="w-10"></div> {/* Spacer for alignment */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate('/help')}
+        >
+          <HelpCircle className="h-5 w-5" />
+        </Button>
       </div>
 
       {/* Settings Content */}
@@ -83,6 +89,18 @@ const Settings = () => {
             <AppPreferenceSettings />
           </TabsContent>
         </Tabs>
+        
+        {/* Help button */}
+        <div className="mt-8 text-center">
+          <Button 
+            variant="outline"
+            onClick={() => navigate('/help')}
+            className="text-[#9b87f5]"
+          >
+            <HelpCircle className="mr-2 h-4 w-4" />
+            Help & Support
+          </Button>
+        </div>
       </div>
 
       {/* Bottom Navigation */}

@@ -16,43 +16,66 @@ import Settings from "./pages/Settings";
 import HelpFAQ from "./pages/HelpFAQ";
 import Community from "./pages/Community";
 import TripPlanning from "./pages/TripPlanning";
+import DashboardNavigation from "./components/dashboard/DashboardNavigation";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/profile-setup" element={<ProfileSetup />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/saved" element={<Dashboard />} />
-          <Route path="/settings" element={<Settings />} />
-          
-          {/* New Routes for Search Workflow */}
-          <Route path="/search" element={<Search />} />
-          <Route path="/destination/:id" element={<DestinationDetail />} />
-          <Route path="/safety-analysis" element={<SafetyAnalysis />} />
-          
-          {/* Trip Planning Route */}
-          <Route path="/trip-planning" element={<TripPlanning />} />
-          
-          {/* Help & FAQ Page */}
-          <Route path="/help" element={<HelpFAQ />} />
-          
-          {/* Community Forum Page */}
-          <Route path="/community" element={<Community />} />
-          
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+// Helper function to determine if we should show the navigation bar
+const shouldShowNavigation = (pathname: string) => {
+  const dashboardRoutes = [
+    '/dashboard',
+    '/search',
+    '/settings',
+    '/safety-analysis',
+    '/trip-planning',
+    '/destination',
+    '/help',
+    '/community',
+    '/saved',
+  ];
+  
+  // Check if the current path starts with any of the dashboard routes
+  return dashboardRoutes.some(route => 
+    pathname === route || pathname.startsWith(`${route}/`));
+};
+
+const App = () => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/profile-setup" element={<ProfileSetup />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/saved" element={<Dashboard />} />
+            <Route path="/settings" element={<Settings />} />
+            
+            {/* New Routes for Search Workflow */}
+            <Route path="/search" element={<Search />} />
+            <Route path="/destination/:id" element={<DestinationDetail />} />
+            <Route path="/safety-analysis" element={<SafetyAnalysis />} />
+            
+            {/* Trip Planning Route */}
+            <Route path="/trip-planning" element={<TripPlanning />} />
+            
+            {/* Help & FAQ Page */}
+            <Route path="/help" element={<HelpFAQ />} />
+            
+            {/* Community Forum Page */}
+            <Route path="/community" element={<Community />} />
+            
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <DashboardNavigation />
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

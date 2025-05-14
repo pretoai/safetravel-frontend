@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Search as SearchIcon, MapPin, Filter, Star, Lock, Clock } from "lucide-react";
@@ -18,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "@/hooks/use-toast";
+import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
 
 // Destination tier types
 type DestinationTier = "premium" | "standard" | "emerging";
@@ -197,7 +197,7 @@ const Search = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-teal-50">
+    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-teal-50 pb-20">
       {/* Header with search bar */}
       <div className="sticky top-0 z-10 bg-white shadow-sm">
         <div className="container max-w-4xl mx-auto px-4">
@@ -471,6 +471,9 @@ const Search = () => {
           </>
         )}
       </div>
+      
+      {/* Bottom Navigation */}
+      <DashboardNavigation />
     </div>
   );
 };

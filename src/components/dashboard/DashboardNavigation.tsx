@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Search, User, HelpCircle, Shield, MapPin } from 'lucide-react';
+import { Home, Search, Users, HelpCircle, Shield, MapPin } from 'lucide-react';
 
 const DashboardNavigation = () => {
   const location = useLocation();
@@ -9,10 +9,10 @@ const DashboardNavigation = () => {
   // Navigation items with their paths and icons
   const navItems = [
     { path: '/dashboard', label: 'Home', icon: Home },
+    { path: '/trip-planning', label: 'Trips', icon: MapPin },
     { path: '/search', label: 'Explore', icon: Search },
     { path: '/safety-analysis', label: 'Safety', icon: Shield },
-    { path: '/trip-planning', label: 'Trips', icon: MapPin },
-    { path: '/settings', label: 'Profile', icon: User },
+    { path: '/community', label: 'Community', icon: Users },
   ];
   
   // Check if the current path matches the nav item path

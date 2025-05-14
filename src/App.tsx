@@ -17,34 +17,17 @@ import HelpFAQ from "./pages/HelpFAQ";
 import Community from "./pages/Community";
 import TripPlanning from "./pages/TripPlanning";
 import DashboardNavigation from "./components/dashboard/DashboardNavigation";
+import TopNavigation from "./components/navigation/TopNavigation";
 import HelpChatButton from "./components/help/HelpChatButton";
 
 const queryClient = new QueryClient();
-
-// Helper function to determine if we should show the navigation bar
-const shouldShowNavigation = (pathname: string) => {
-  const dashboardRoutes = [
-    '/dashboard',
-    '/search',
-    '/settings',
-    '/safety-analysis',
-    '/trip-planning',
-    '/destination',
-    '/help',
-    '/community',
-    '/saved',
-  ];
-  
-  // Check if the current path starts with any of the dashboard routes
-  return dashboardRoutes.some(route => 
-    pathname === route || pathname.startsWith(`${route}/`));
-};
 
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <BrowserRouter>
+          <TopNavigation />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />

@@ -14,7 +14,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { toast } from "@/hooks/use-toast";
-import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
 import SafetyCheckInWidget from "@/components/dashboard/SafetyCheckInWidget";
 
 // Mock data for the dashboard
@@ -135,22 +134,7 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 to-teal-50 pb-20">
-      {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-semibold text-gray-800">Your Dashboard</h1>
-          <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="icon" onClick={() => toast({ title: "Notifications", description: "You have no new notifications" })}>
-              <Bell className="h-5 w-5 text-gray-600" />
-            </Button>
-            <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center text-white">
-              JD
-            </div>
-          </div>
-        </div>
-      </header>
-      
-      {/* Main Content */}
+      {/* Main Content - Removed the header as it's now in TopNavigation */}
       <main className="container mx-auto px-4 pt-6 space-y-8">
         {/* Welcome Section */}
         <section>
@@ -457,9 +441,6 @@ const Dashboard = () => {
           </TooltipProvider>
         </section>
       </main>
-      
-      {/* Navigation Bar */}
-      <DashboardNavigation />
     </div>
   );
 };

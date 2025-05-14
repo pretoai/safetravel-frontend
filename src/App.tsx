@@ -19,12 +19,15 @@ import CreatePost from "./pages/CreatePost";
 import MyAccess from "./pages/MyAccess";
 import PackSelection from "./pages/PackSelection";
 import PurchaseConfirmation from "./pages/PurchaseConfirmation";
+import TopNavigation from "./components/navigation/TopNavigation";
+import DashboardNavigation from "./components/dashboard/DashboardNavigation";
 
 import "./App.css";
 
 function App() {
   return (
     <Router>
+      <TopNavigation />
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/login" element={<Auth />} />
@@ -43,13 +46,14 @@ function App() {
         <Route path="/community-guidelines" element={<CommunityGuidelines />} />
         <Route path="/create-post" element={<CreatePost />} />
         
-        {/* New monetization routes */}
+        {/* Monetization routes */}
         <Route path="/my-access" element={<MyAccess />} />
         <Route path="/pack-selection" element={<PackSelection />} />
         <Route path="/purchase-confirmation" element={<PurchaseConfirmation />} />
         
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <DashboardNavigation />
     </Router>
   );
 }

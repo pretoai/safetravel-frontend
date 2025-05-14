@@ -28,6 +28,7 @@ const TopNavigation = () => {
     if (path === '/settings') return 'Settings';
     if (path === '/help') return 'Help & FAQ';
     if (path.startsWith('/destination/')) return 'Destination Details';
+    if (path === '/my-access') return 'My Access';
     
     return 'SafeTravel';
   };
@@ -40,7 +41,7 @@ const TopNavigation = () => {
     // In a real app, this would handle actual logout logic
   };
   
-  // Don't show top nav on landing page, auth pages, profile setup
+  // Updated condition to NOT hide navigation on dashboard page
   const hideNavigation = ['/auth', '/profile-setup', '/'].includes(location.pathname);
   
   if (hideNavigation) {

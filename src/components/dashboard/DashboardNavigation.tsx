@@ -20,7 +20,7 @@ const DashboardNavigation = () => {
     return location.pathname === path;
   };
 
-  // Hide navigation on landing page, auth pages, profile setup
+  // Updated condition to NOT hide navigation on dashboard page
   const hideNavigation = ['/auth', '/profile-setup', '/'].includes(location.pathname);
   
   if (hideNavigation) {

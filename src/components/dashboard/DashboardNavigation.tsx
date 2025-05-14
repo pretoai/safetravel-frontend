@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Search, Users, HelpCircle, Shield, MapPin } from 'lucide-react';
+import { Home, Search, Users, HelpCircle, Shield, MapPin, User } from 'lucide-react';
 
 const DashboardNavigation = () => {
   const location = useLocation();
@@ -11,7 +11,7 @@ const DashboardNavigation = () => {
     { path: '/dashboard', label: 'Home', icon: Home },
     { path: '/trip-planning', label: 'Trips', icon: MapPin },
     { path: '/search', label: 'Explore', icon: Search },
-    { path: '/safety-analysis', label: 'Safety', icon: Shield },
+    { path: '/my-access', label: 'My Access', icon: User },
     { path: '/community', label: 'Community', icon: Users },
   ];
   

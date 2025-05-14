@@ -71,7 +71,7 @@ const HelpChatButton = () => {
       {/* Chat Button */}
       <Button
         onClick={toggleChat}
-        className="fixed left-4 bottom-20 z-50 rounded-full w-12 h-12 shadow-lg bg-primary hover:bg-primary/90 p-0 flex items-center justify-center"
+        className="fixed right-4 bottom-20 z-50 rounded-full w-12 h-12 shadow-lg bg-primary hover:bg-primary/90 p-0 flex items-center justify-center"
         aria-label="Open help chat"
       >
         <MessageCircle className="h-6 w-6" />
@@ -80,7 +80,7 @@ const HelpChatButton = () => {
       {/* Chat Panel */}
       <div 
         className={cn(
-          "fixed left-4 bottom-24 z-50 w-80 transition-all duration-300 ease-in-out",
+          "fixed right-4 bottom-24 z-50 w-80 transition-all duration-300 ease-in-out",
           isOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0 pointer-events-none"
         )}
       >

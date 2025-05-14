@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
@@ -44,6 +43,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { ChartContainer } from "@/components/ui/chart";
+import CollaborativeFeatures from "@/components/collaborative/CollaborativeFeatures";
+import SafetyBuddySystem from "@/components/safety/SafetyBuddySystem";
 
 // Define chart configuration
 const chartConfig = {
@@ -295,6 +296,13 @@ const TripPlanning = () => {
             </CardContent>
           </Card>
           
+          {/* NEW: Collaborative Planning Features Section */}
+          <Card className="mb-6">
+            <CardContent className="py-5">
+              <CollaborativeFeatures />
+            </CardContent>
+          </Card>
+          
           {/* Destination Selection Section */}
           <Card className="mb-6">
             <CardHeader className="pb-2">
@@ -363,9 +371,10 @@ const TripPlanning = () => {
           
           {/* Tabs for Planning & Analysis */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
-            <TabsList className="grid grid-cols-2 mb-6">
+            <TabsList className="grid grid-cols-3 mb-6">
               <TabsTrigger value="plan">Itinerary Builder</TabsTrigger>
               <TabsTrigger value="analysis">Safety Analysis</TabsTrigger>
+              <TabsTrigger value="safety">Safety Buddies</TabsTrigger>
             </TabsList>
             
             {/* Itinerary Builder Tab */}
@@ -610,6 +619,11 @@ const TripPlanning = () => {
                   )}
                 </CardContent>
               </Card>
+            </TabsContent>
+            
+            {/* NEW: Safety Buddies Tab */}
+            <TabsContent value="safety" className="space-y-6">
+              <SafetyBuddySystem />
             </TabsContent>
           </Tabs>
         </div>

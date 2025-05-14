@@ -17,6 +17,7 @@ import HelpFAQ from "./pages/HelpFAQ";
 import Community from "./pages/Community";
 import TripPlanning from "./pages/TripPlanning";
 import DashboardNavigation from "./components/dashboard/DashboardNavigation";
+import HelpChatButton from "./components/help/HelpChatButton";
 
 const queryClient = new QueryClient();
 
@@ -43,8 +44,6 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -72,6 +71,9 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
           <DashboardNavigation />
+          <HelpChatButton />
+          <Toaster />
+          <Sonner />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

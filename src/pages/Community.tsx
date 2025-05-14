@@ -3,16 +3,17 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
   ArrowLeft, Search, PlusCircle, MessageSquare, Users, 
-  Shield, Map, User, Heart, Globe, Settings
+  Shield, Map, User, Heart, Globe, Settings, Bell
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardContent, CardFooter, CardTitle, CardDescription } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { 
   ChartContainer,
+  ChartBars,
   ChartTooltip,
   ChartTooltipContent
 } from "@/components/ui/chart";
@@ -26,7 +27,8 @@ const categories = [
     icon: "Globe", 
     description: "Safety tips for specific destinations", 
     threads: 243, 
-    lastActivity: "10m ago" 
+    lastActivity: "10m ago",
+    value: "destination-advice"
   },
   { 
     id: 2, 
@@ -34,7 +36,8 @@ const categories = [
     icon: "Shield", 
     description: "General safety advice for travelers", 
     threads: 187, 
-    lastActivity: "35m ago" 
+    lastActivity: "35m ago",
+    value: "safety-tips"
   },
   { 
     id: 3, 
@@ -42,7 +45,8 @@ const categories = [
     icon: "User", 
     description: "Experiences and advice for solo travelers", 
     threads: 152, 
-    lastActivity: "2h ago" 
+    lastActivity: "2h ago",
+    value: "solo-travel"
   },
   { 
     id: 4, 
@@ -51,7 +55,8 @@ const categories = [
     description: "Urgent assistance and emergency situations", 
     threads: 67, 
     lastActivity: "4h ago",
-    urgent: true
+    urgent: true,
+    value: "emergency-help"
   },
   { 
     id: 5, 
@@ -59,7 +64,8 @@ const categories = [
     icon: "Users", 
     description: "Find companions for your journeys", 
     threads: 118, 
-    lastActivity: "6h ago" 
+    lastActivity: "6h ago",
+    value: "travel-buddies"
   },
   { 
     id: 6, 
@@ -67,7 +73,8 @@ const categories = [
     icon: "MessageSquare", 
     description: "Other travel-related conversations", 
     threads: 201, 
-    lastActivity: "10h ago" 
+    lastActivity: "10h ago",
+    value: "general-discussion"
   },
 ];
 
@@ -182,6 +189,38 @@ const safetyAnalyticsData = [
   },
 ];
 
+// Notification data
+const notifications = [
+  {
+    id: 1,
+    type: "reply",
+    content: "SafetyFirst replied to your post about transportation",
+    time: "10 minutes ago",
+    read: false
+  },
+  {
+    id: 2,
+    type: "like",
+    content: "WorldTraveler liked your comment",
+    time: "2 hours ago",
+    read: false
+  },
+  {
+    id: 3,
+    type: "mention",
+    content: "You were mentioned in 'Safety tips for Bangkok'",
+    time: "5 hours ago",
+    read: true
+  },
+  {
+    id: 4,
+    type: "alert",
+    content: "Safety alert: Protest reported near your location",
+    time: "1 day ago",
+    read: true
+  }
+];
+
 // Component for rendering the icon dynamically
 const DynamicIcon = ({ iconName }: { iconName: string }) => {
   const iconMap: Record<string, React.ReactNode> = {
@@ -198,15 +237,24 @@ const DynamicIcon = ({ iconName }: { iconName: string }) => {
 
 const Community = () => {
   const navigate = useNavigate();
-  const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("discussions");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showNotifications, setShowNotifications] = useState(false);
+  
+  // Filter threads based on search query
+  const filteredThreads = trendingThreads.filter(thread => 
+    searchQuery === "" || 
+    thread.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    thread.poster.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    thread.category.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const handleCreatePost = () => {
-    toast({
-      title: "Create new post",
-      description: "This feature will be available soon!"
-    });
+    navigate('/create-post');
+  };
+  
+  const toggleNotifications = () => {
+    setShowNotifications(prev => !prev);
   };
 
   return (
@@ -223,16 +271,69 @@ const Community = () => {
         </Button>
         <h1 className="text-xl font-semibold">Community</h1>
         <div className="flex gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => toast({
-              title: "Search",
-              description: "Search feature coming soon!"
-            })}
-          >
-            <Search className="h-5 w-5" />
-          </Button>
+          <div className="relative">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleNotifications}
+              className="relative"
+            >
+              <Bell className="h-5 w-5" />
+              {notifications.some(n => !n.read) && (
+                <span className="absolute top-0 right-0 h-2.5 w-2.5 bg-red-500 rounded-full"></span>
+              )}
+            </Button>
+            
+            {/* Notifications dropdown */}
+            {showNotifications && (
+              <div className="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-lg z-20 overflow-hidden">
+                <div className="p-3 border-b border-gray-100 flex justify-between items-center">
+                  <h3 className="font-medium">Notifications</h3>
+                  <Button variant="ghost" size="sm" className="text-xs h-7">
+                    Mark all as read
+                  </Button>
+                </div>
+                <div className="max-h-[350px] overflow-y-auto">
+                  {notifications.length > 0 ? (
+                    notifications.map(notification => (
+                      <div 
+                        key={notification.id} 
+                        className={`p-3 border-b border-gray-50 hover:bg-gray-50 cursor-pointer ${!notification.read ? 'bg-blue-50' : ''}`}
+                      >
+                        <div className="flex gap-3">
+                          <div className={`p-2 rounded-full h-min
+                            ${notification.type === 'reply' ? 'bg-[#E5DEFF]' : ''}
+                            ${notification.type === 'like' ? 'bg-[#FFDEE2]' : ''}
+                            ${notification.type === 'mention' ? 'bg-[#D3E4FD]' : ''}
+                            ${notification.type === 'alert' ? 'bg-[#FEF7CD]' : ''}
+                          `}>
+                            {notification.type === 'reply' && <MessageSquare className="h-4 w-4 text-[#9b87f5]" />}
+                            {notification.type === 'like' && <Heart className="h-4 w-4 text-pink-500" />}
+                            {notification.type === 'mention' && <User className="h-4 w-4 text-blue-500" />}
+                            {notification.type === 'alert' && <Shield className="h-4 w-4 text-amber-500" />}
+                          </div>
+                          <div>
+                            <p className="text-sm text-gray-700">{notification.content}</p>
+                            <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="p-6 text-center">
+                      <Bell className="h-8 w-8 mx-auto text-gray-300 mb-2" />
+                      <p className="text-gray-500">No notifications yet</p>
+                    </div>
+                  )}
+                </div>
+                <div className="p-3 border-t border-gray-100 text-center">
+                  <Button variant="link" size="sm" className="text-xs" onClick={() => navigate('/settings')}>
+                    Notification Settings
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
           <Button
             variant="ghost"
             size="icon"
@@ -253,7 +354,7 @@ const Community = () => {
               <p className="text-gray-600">Connect with fellow travelers, share experiences, and stay safe together.</p>
             </div>
             <Button 
-              onClick={() => navigate('/help')}
+              onClick={() => navigate('/community-guidelines')}
               variant="outline"
               className="text-[#9b87f5] border-[#9b87f5] hover:bg-[#9b87f5]/10"
             >
@@ -322,7 +423,8 @@ const Community = () => {
                 {categories.slice(0, 6).map(category => (
                   <Card 
                     key={category.id} 
-                    className={`${category.urgent ? 'border-l-4 border-l-[#F44336]' : ''}`}
+                    className={`${category.urgent ? 'border-l-4 border-l-[#F44336]' : ''} cursor-pointer hover:shadow-md transition-shadow`}
+                    onClick={() => navigate(`/category/${category.value}`)}
                   >
                     <CardHeader className="pb-2">
                       <div className="flex justify-between items-start">
@@ -346,69 +448,80 @@ const Community = () => {
             <div>
               <h3 className="text-lg font-medium mb-3">Trending Discussions</h3>
               <div className="space-y-3">
-                {trendingThreads.map(thread => (
-                  <Card key={thread.id} className="overflow-hidden">
-                    <div className="flex">
-                      <div 
-                        className={`w-2 h-full self-stretch flex-shrink-0 
-                          ${thread.category === 'Safety Tips' ? 'bg-[#20B2AA]' : ''}
-                          ${thread.category === 'Destination Advice' ? 'bg-[#9b87f5]' : ''}
-                          ${thread.category === 'Emergency Help' ? 'bg-[#F44336]' : ''}
-                          ${thread.category === 'Travel Buddies' ? 'bg-[#FEF7CD]' : ''}
-                          ${thread.category === 'General Discussion' ? 'bg-gray-300' : ''}
-                        `}
-                      />
-                      <div className="flex-1">
-                        <CardHeader className="pb-2">
-                          <div className="flex justify-between">
-                            <div className="flex gap-2 items-center">
-                              <Badge variant="outline" className="text-xs">
-                                {thread.category}
-                              </Badge>
-                              {thread.verified && (
-                                <Badge variant="secondary" className="bg-[#E5DEFF] text-[#9b87f5] text-xs">
-                                  Verified
+                {filteredThreads.length > 0 ? (
+                  filteredThreads.map(thread => (
+                    <Card 
+                      key={thread.id} 
+                      className="overflow-hidden cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => navigate(`/thread/${thread.id}`)}
+                    >
+                      <div className="flex">
+                        <div 
+                          className={`w-2 h-full self-stretch flex-shrink-0 
+                            ${thread.category === 'Safety Tips' ? 'bg-[#20B2AA]' : ''}
+                            ${thread.category === 'Destination Advice' ? 'bg-[#9b87f5]' : ''}
+                            ${thread.category === 'Emergency Help' ? 'bg-[#F44336]' : ''}
+                            ${thread.category === 'Travel Buddies' ? 'bg-[#FEF7CD]' : ''}
+                            ${thread.category === 'General Discussion' ? 'bg-gray-300' : ''}
+                          `}
+                        />
+                        <div className="flex-1">
+                          <CardHeader className="pb-2">
+                            <div className="flex justify-between">
+                              <div className="flex gap-2 items-center">
+                                <Badge variant="outline" className="text-xs">
+                                  {thread.category}
                                 </Badge>
-                              )}
+                                {thread.verified && (
+                                  <Badge variant="secondary" className="bg-[#E5DEFF] text-[#9b87f5] text-xs">
+                                    Verified
+                                  </Badge>
+                                )}
+                              </div>
+                              <span className="text-xs text-gray-500">{thread.lastActivity}</span>
                             </div>
-                            <span className="text-xs text-gray-500">{thread.lastActivity}</span>
-                          </div>
-                          <CardTitle className="text-base mt-1 hover:text-[#9b87f5] cursor-pointer">
-                            {thread.title}
-                          </CardTitle>
-                          <CardDescription className="text-sm">
-                            Posted by @{thread.poster}
-                          </CardDescription>
-                        </CardHeader>
-                        <CardFooter className="py-2 pt-0 flex justify-between text-xs text-gray-500">
-                          <div className="flex gap-4">
-                            <span>{thread.replies} replies</span>
-                            <span>{thread.views} views</span>
-                          </div>
-                          <Button 
-                            variant="ghost" 
-                            size="sm" 
-                            className="text-xs h-7 px-2 text-[#9b87f5] hover:text-[#9b87f5] hover:bg-[#9b87f5]/10"
-                            onClick={() => toast({
-                              title: "Thread View",
-                              description: "Thread view will be available soon!"
-                            })}
-                          >
-                            View
-                          </Button>
-                        </CardFooter>
+                            <CardTitle className="text-base mt-1 hover:text-[#9b87f5]">
+                              {thread.title}
+                            </CardTitle>
+                            <CardDescription className="text-sm">
+                              Posted by @{thread.poster}
+                            </CardDescription>
+                          </CardHeader>
+                          <CardFooter className="py-2 pt-0 flex justify-between text-xs text-gray-500">
+                            <div className="flex gap-4">
+                              <span>{thread.replies} replies</span>
+                              <span>{thread.views} views</span>
+                            </div>
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="text-xs h-7 px-2 text-[#9b87f5] hover:text-[#9b87f5] hover:bg-[#9b87f5]/10"
+                            >
+                              View
+                            </Button>
+                          </CardFooter>
+                        </div>
                       </div>
-                    </div>
+                    </Card>
+                  ))
+                ) : (
+                  <Card className="p-10 text-center">
+                    <MessageSquare className="h-10 w-10 mx-auto text-gray-300 mb-3" />
+                    <p className="text-gray-500">No threads found matching your search.</p>
+                    <Button 
+                      variant="outline" 
+                      className="mt-4"
+                      onClick={() => setSearchQuery("")}
+                    >
+                      Clear Search
+                    </Button>
                   </Card>
-                ))}
+                )}
               </div>
               <Button 
                 variant="outline" 
                 className="w-full mt-4"
-                onClick={() => toast({
-                  title: "More threads",
-                  description: "More threads will be available soon!"
-                })}
+                onClick={() => navigate('/category/general-discussion')}
               >
                 Load More
               </Button>
@@ -430,25 +543,21 @@ const Community = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-0">
-                {/* Wrap the chart component with ChartContainer */}
+                {/* Real chart implementation */}
                 <ChartContainer 
                   className="aspect-[4/3] mt-4" 
                   config={safetyAnalyticsConfig}
                 >
-                  {/* Chart content will go here */}
-                  <div className="flex justify-center items-center h-full bg-gray-50 rounded-md border">
-                    <div className="text-center p-4">
-                      <Shield className="h-16 w-16 mx-auto text-[#20B2AA] opacity-40 mb-2" />
-                      <p className="text-gray-500">Interactive safety analytics chart will be implemented in the next phase</p>
-                      <Button 
-                        variant="outline" 
-                        className="mt-4"
-                        onClick={() => navigate('/safety-analysis')}
-                      >
-                        View Safety Analysis
-                      </Button>
-                    </div>
-                  </div>
+                  <ChartBars 
+                    data={safetyAnalyticsData}
+                    index="name"
+                    categories={["harassment", "theft", "transportation", "accommodation", "overall"]}
+                    colors={["#E5DEFF", "#D3E4FD", "#FEF7CD", "#F2FCE2", "#9b87f5"]}
+                    valueFormatter={(value) => `${value.toFixed(1)} (risk score)`}
+                  />
+                  <ChartTooltip>
+                    <ChartTooltipContent />
+                  </ChartTooltip>
                 </ChartContainer>
               </CardContent>
             </Card>
@@ -491,10 +600,7 @@ const Community = () => {
                     <Button 
                       variant="outline"
                       className="border-amber-500 text-amber-700"
-                      onClick={() => toast({
-                        title: "Embassy Lookup",
-                        description: "This would help you find embassy contacts based on your citizenship and location"
-                      })}
+                      onClick={() => navigate('/safety-analysis')}
                     >
                       Find
                     </Button>
@@ -508,10 +614,7 @@ const Community = () => {
                     <Button 
                       variant="outline"
                       className="border-blue-500 text-blue-700"
-                      onClick={() => toast({
-                        title: "Medical Facilities",
-                        description: "This would show nearby medical facilities based on your location"
-                      })}
+                      onClick={() => navigate('/safety-analysis')}
                     >
                       Locate
                     </Button>
@@ -525,10 +628,7 @@ const Community = () => {
                     <Button 
                       variant="outline"
                       className="border-[#9b87f5] text-[#9b87f5]"
-                      onClick={() => toast({
-                        title: "Safety Network",
-                        description: "This would allow you to send alerts to your safety network contacts"
-                      })}
+                      onClick={() => navigate('/settings')}
                     >
                       Alert
                     </Button>
@@ -551,10 +651,7 @@ const Community = () => {
                   </CardTitle>
                   <Button 
                     size="sm"
-                    onClick={() => toast({
-                      title: "Safety Network",
-                      description: "This feature will be available soon!"
-                    })}
+                    onClick={() => navigate('/settings')}
                   >
                     <PlusCircle className="h-4 w-4 mr-1" />
                     Add Contact

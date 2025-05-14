@@ -19,6 +19,10 @@ import TripPlanning from "./pages/TripPlanning";
 import DashboardNavigation from "./components/dashboard/DashboardNavigation";
 import TopNavigation from "./components/navigation/TopNavigation";
 import HelpChatButton from "./components/help/HelpChatButton";
+import ThreadView from "./pages/ThreadView";
+import CreatePost from "./pages/CreatePost";
+import CommunityGuidelines from "./pages/CommunityGuidelines";
+import CategoryView from "./pages/CategoryView";
 
 const queryClient = new QueryClient();
 
@@ -47,8 +51,12 @@ const App = () => {
             {/* Help & FAQ Page */}
             <Route path="/help" element={<HelpFAQ />} />
             
-            {/* Community Forum Page */}
+            {/* Community Forum Pages */}
             <Route path="/community" element={<Community />} />
+            <Route path="/thread/:threadId" element={<ThreadView />} />
+            <Route path="/create-post" element={<CreatePost />} />
+            <Route path="/community-guidelines" element={<CommunityGuidelines />} />
+            <Route path="/category/:categoryId" element={<CategoryView />} />
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

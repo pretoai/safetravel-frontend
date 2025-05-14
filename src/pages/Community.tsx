@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
@@ -13,10 +12,18 @@ import { Card, CardHeader, CardContent, CardFooter, CardTitle, CardDescription }
 import { toast } from "@/hooks/use-toast";
 import { 
   ChartContainer,
-  ChartBars,
   ChartTooltip,
   ChartTooltipContent
 } from "@/components/ui/chart";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend
+} from "recharts";
 import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
 
 // Temporary mock data
@@ -543,21 +550,24 @@ const Community = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-0">
-                {/* Real chart implementation */}
+                {/* Fixed chart implementation */}
                 <ChartContainer 
                   className="aspect-[4/3] mt-4" 
                   config={safetyAnalyticsConfig}
                 >
-                  <ChartBars 
-                    data={safetyAnalyticsData}
-                    index="name"
-                    categories={["harassment", "theft", "transportation", "accommodation", "overall"]}
-                    colors={["#E5DEFF", "#D3E4FD", "#FEF7CD", "#F2FCE2", "#9b87f5"]}
-                    valueFormatter={(value) => `${value.toFixed(1)} (risk score)`}
-                  />
-                  <ChartTooltip>
-                    <ChartTooltipContent />
-                  </ChartTooltip>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={safetyAnalyticsData}>
+                      <XAxis dataKey="name" />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="harassment" fill="#E5DEFF" />
+                      <Bar dataKey="theft" fill="#D3E4FD" />
+                      <Bar dataKey="transportation" fill="#FEF7CD" />
+                      <Bar dataKey="accommodation" fill="#F2FCE2" />
+                      <Bar dataKey="overall" fill="#9b87f5" />
+                    </BarChart>
+                  </ResponsiveContainer>
                 </ChartContainer>
               </CardContent>
             </Card>

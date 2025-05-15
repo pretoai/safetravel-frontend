@@ -26,6 +26,11 @@ export function TripTimeline() {
     setUpcomingTrips(tripStorageService.getUpcomingTrips());
   };
 
+  const handleViewTrip = (tripId: string) => {
+    // Navigate to the trip details page
+    navigate(`/trip-details/${tripId}`);
+  };
+
   const handleEditTrip = (tripId: string) => {
     // Navigate to trip planning with the selected trip ID
     navigate(`/trip-planning?tripId=${tripId}`);
@@ -38,6 +43,13 @@ export function TripTimeline() {
     }
   };
 
+  const getSafetyBadgeVariant = (safetyScore?: number) => {
+    if (!safetyScore) return "secondary";
+    if (safetyScore >= 85) return "default";
+    if (safetyScore >= 70) return "secondary";
+    return "destructive";
+  };
+
   const renderTripCard = (trip: SavedTrip) => (
     <Card key={trip.id} className="mb-4 hover:shadow-md transition-shadow">
       <CardHeader>
@@ -47,7 +59,7 @@ export function TripTimeline() {
             <CardDescription>{trip.description}</CardDescription>
           </div>
           {trip.safetyScore && (
-            <Badge variant={trip.safetyScore >= 85 ? "success" : trip.safetyScore >= 70 ? "warning" : "destructive"}>
+            <Badge variant={getSafetyBadgeVariant(trip.safetyScore)}>
               Safety: {trip.safetyScore}
             </Badge>
           )}
@@ -72,6 +84,9 @@ export function TripTimeline() {
         </div>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
+        <Button variant="outline" size="sm" onClick={() => handleViewTrip(trip.id)}>
+          View
+        </Button>
         <Button variant="outline" size="sm" onClick={() => handleEditTrip(trip.id)}>
           Edit
         </Button>

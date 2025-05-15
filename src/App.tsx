@@ -22,6 +22,7 @@ import PurchaseConfirmation from "./pages/PurchaseConfirmation";
 import TopNavigation from "./components/navigation/TopNavigation";
 import DashboardNavigation from "./components/dashboard/DashboardNavigation";
 import TripHistory from "./pages/TripHistory";
+import TripDetails from "./pages/TripDetails";
 
 import "./App.css";
 
@@ -42,6 +43,7 @@ function App() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/trip-planning" element={<TripPlanning />} />
         <Route path="/trip-history" element={<TripHistory />} />
+        <Route path="/trip-details/:id" element={<TripDetails />} />
         <Route path="/community" element={<Community />} />
         <Route path="/category/:id" element={<CategoryView />} />
         <Route path="/thread/:id" element={<ThreadView />} />

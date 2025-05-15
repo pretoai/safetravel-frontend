@@ -53,6 +53,35 @@ export const tripStorageService = {
     return trips.find(trip => trip.id === id) || null;
   },
   
+  // Get past trips (end date is before current date)
+  getPastTrips: (): SavedTrip[] => {
+    const trips = tripStorageService.getAllTrips();
+    const now = new Date();
+    return trips.filter(trip => new Date(trip.endDate) < now)
+      .sort((a, b) => new Date(b.endDate).getTime() - new Date(a.endDate).getTime());
+  },
+  
+  // Get current trips (start date is before or today and end date is after or today)
+  getCurrentTrips: (): SavedTrip[] => {
+    const trips = tripStorageService.getAllTrips();
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // Start of today
+    
+    return trips.filter(trip => 
+      new Date(trip.startDate) <= today && new Date(trip.endDate) >= today
+    ).sort((a, b) => new Date(a.endDate).getTime() - new Date(b.endDate).getTime());
+  },
+  
+  // Get upcoming trips (start date is after current date)
+  getUpcomingTrips: (): SavedTrip[] => {
+    const trips = tripStorageService.getAllTrips();
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // Start of today
+    
+    return trips.filter(trip => new Date(trip.startDate) > today)
+      .sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
+  },
+  
   // Save a new trip or update existing one
   saveTrip: (trip: SavedTrip): boolean => {
     try {

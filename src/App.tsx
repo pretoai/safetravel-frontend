@@ -24,6 +24,17 @@ import DashboardNavigation from "./components/dashboard/DashboardNavigation";
 import TripHistory from "./pages/TripHistory";
 import TripDetails from "./pages/TripDetails";
 
+// New pages
+import About from "./pages/About";
+import Features from "./pages/Features";
+import Pricing from "./pages/Pricing";
+import Blog from "./pages/Blog";
+import SafetyTips from "./pages/SafetyTips";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import CookiePolicy from "./pages/CookiePolicy";
+import ContactUs from "./pages/ContactUs";
+
 import "./App.css";
 
 function App() {
@@ -54,6 +65,18 @@ function App() {
         <Route path="/my-access" element={<MyAccess />} />
         <Route path="/pack-selection" element={<PackSelection />} />
         <Route path="/purchase-confirmation" element={<PurchaseConfirmation />} />
+        
+        {/* New static pages */}
+        <Route path="/about" element={<About />} />
+        <Route path="/features" element={<Features />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/safety-tips" element={<SafetyTips />} />
+        <Route path="/faq" element={<HelpFAQ />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/cookies" element={<CookiePolicy />} />
+        <Route path="/contact" element={<ContactUs />} />
         
         <Route path="*" element={<NotFound />} />
       </Routes>

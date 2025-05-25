@@ -116,9 +116,9 @@ const CookiePolicy = () => {
                 In our mobile app, you can manage data and privacy preferences through:
               </p>
               <ul className="list-disc list-inside text-gray-700 space-y-2">
-                <li>Settings > Privacy > Data Collection</li>
-                <li>Settings > Analytics > Usage Data</li>
-                <li>Settings > Personalization > Preferences</li>
+                <li>Settings {`>`} Privacy {`>`} Data Collection</li>
+                <li>Settings {`>`} Analytics {`>`} Usage Data</li>
+                <li>Settings {`>`} Personalization {`>`} Preferences</li>
               </ul>
             </section>
 
